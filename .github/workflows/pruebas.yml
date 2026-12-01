@@ -1,0 +1,30 @@
+name: Python pruebas de calculadora
+
+on:
+  push:
+    branches: "main"
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Ejecutar pruebas de Python con pytest
+    runs-on: ubuntu-latest
+
+    steps:
+    #1. Descargar el codigo del repositorio e instalar python
+    - name: Descargar codigo
+    - uses: actions/checkout@v4
+    - name: Configurar Python Python 3.15
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.15.2"
+
+      #2. INstalacion de dependencias 
+    - name: Instalar dependencias
+      run: pip install -r requirements.txt
+
+    #3. Ejecutar las Pruebas
+    - name: Ejecutar las pruebas con pytest
+      run: pytest -v
