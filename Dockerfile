@@ -1,5 +1,5 @@
 # Usar una imagen oficial de python (Imagen Liviana)
-FROM python:3.14-alphine
+FROM python:3.14-alpine
 
 # Establecer el direcciorio de trabajo dentro del contenedor
 WORKDIR /app
