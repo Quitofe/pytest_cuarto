@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   pruebas:
@@ -16,11 +17,12 @@ jobs:
     #1. Descargar el codigo del repositorio e instalar python
     - uses: actions/checkout@v5
     - name: Configurar Python Python 3.15
+      #Instalar python y configurar
       uses: actions/setup-python@v6
       with:
         python-version: "3.15.2"
 
-      #2. INstalacion de dependencias 
+      #2. Instalacion de dependencias 
     - name: Instalar dependencias
       run: pip install -r requirements.txt
 
@@ -29,3 +31,15 @@ jobs:
       run: pytest -v
 
     #4. Construir la Imagen de docker
+    - name: Construir la Imagen
+      run: docker build -t ghcr.io/quitofe/pytest_cuarto:1.0.0 .
+
+    #5. Login a github -se deve tener lista la variable o secret TOKEN_GH
+    - name: Login a GH
+      run: echo "${{secrets.TOKEN_GH}}" | docker login ghcr.io -u ${{github.actor}} --password-stdin
+
+    #6. Subir la imagen a Github 
+    - name: Subir la imagen a Github
+      run: docker push ghcr.io/quitofe/pytest_cuarto:1.0.0
+
+    
