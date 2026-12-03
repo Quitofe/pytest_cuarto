@@ -36,7 +36,7 @@ jobs:
 
     #5. Login a github -se deve tener lista la variable o secret TOKEN_GH
     - name: Login a GH
-      run: echo "${{secrets.TOKEN_GH}}" | docker login ghcr.io -u ${{github.actor}} --password-stdin
+      run: echo "${{ secrets.TOKEN_GH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
     #6. Subir la imagen a Github 
     - name: Subir la imagen a Github
