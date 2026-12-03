@@ -27,3 +27,5 @@ jobs:
     #3. Ejecutar las Pruebas
     - name: Ejecutar las pruebas con pytest
       run: pytest -v
+
+    #4. Construir la Imagen de docker
